@@ -1,0 +1,191 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Seeker Registration | CareerPilot AI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        light: {
+                            bg: '#f1f5f9',
+                            card: '#ffffff',
+                            border: '#e2e8f0',
+                            text: '#0f172a',
+                            muted: '#64748b'
+                        },
+                        brand: {
+                            bg: '#020617',
+                            card: '#1e293b',
+                            border: '#334155',
+                            accent: '#6366f1',
+                            accentHover: '#4f46e5',
+                            textMuted: '#94a3b8',
+                            textLight: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; }
+
+        /* Automatically style Django's rendered form inputs to match the theme */
+        .django-form-input input {
+            width: 100%;
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            color: #0f172a;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+        .django-form-input input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 1px #6366f1;
+        }
+        .django-form-input input::placeholder {
+            color: #94a3b8;
+        }
+        html.dark .django-form-input input {
+            background-color: #020617;
+            border: 1px solid #334155;
+            color: #f8fafc;
+        }
+        html.dark .django-form-input input::placeholder {
+            color: #475569;
+        }
+    </style>
+</head>
+
+<body class="bg-light-bg dark:bg-brand-bg text-light-text dark:text-brand-textLight transition-colors duration-500 min-h-screen flex flex-col font-sans">
+
+    <nav class="h-20 px-6 lg:px-12 flex items-center justify-between border-b border-light-border dark:border-brand-border bg-light-card/70 dark:bg-brand-bg relative z-10">
+        <a href="{% url 'home' %}" class="flex items-center gap-3 group">
+            <div class="w-9 h-9 rounded-xl bg-brand-accent flex items-center justify-center text-white shadow-lg shadow-brand-accent/20 transition group-hover:scale-105">
+                <i class="fa-solid fa-arrow-trend-up text-sm"></i>
+            </div>
+            <span class="font-black text-lg tracking-tight text-light-text dark:text-white">
+                CareerPilot<span class="text-brand-accent"></span>
+            </span>
+        </a>
+
+        <div class="flex items-center gap-4">
+            <button id="theme-toggle" class="w-10 h-10 flex items-center justify-center bg-light-bg dark:bg-brand-bg text-brand-accent rounded-full hover:ring-2 ring-brand-accent/50 transition-all border border-light-border dark:border-brand-border">
+                <i id="theme-icon" class="fa-solid fa-moon"></i>
+            </button>
+            <a href="{% url 'home' %}" class="text-light-muted dark:text-brand-textMuted hover:text-light-text dark:hover:text-white text-sm font-semibold flex items-center gap-2 transition">
+                <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </nav>
+
+    <main class="flex-1 flex items-center justify-center p-6 relative overflow-hidden font-sans">
+
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-accent/10 blur-[100px] rounded-full pointer-events-none"></div>
+
+        <div class="w-full max-w-md bg-light-card dark:bg-brand-card border border-light-border dark:border-brand-border rounded-2xl p-8 shadow-2xl relative z-10">
+
+            <div class="text-center mb-8">
+                <div class="w-12 h-12 rounded-full bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent text-xl mx-auto mb-4">
+                    <i class="fa-regular fa-user"></i>
+                </div>
+                <h2 class="text-2xl font-black tracking-tight text-light-text dark:text-white mb-2">Create Job Seeker Account</h2>
+                <p class="text-light-muted dark:text-brand-textMuted text-sm">Sign up and start discovering opportunities matched to you.</p>
+            </div>
+
+            {% if error %}
+            <div class="bg-red-500/10 border border-red-500/30 text-red-500 dark:text-red-400 p-3.5 rounded-lg text-sm mb-6 flex items-center justify-center gap-2 text-center">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span>{{ error }}</span>
+            </div>
+            {% endif %}
+
+            <form method="POST" class="space-y-5">
+                {% csrf_token %}
+
+                <div class="django-form-input">
+                    <label class="block text-light-muted dark:text-brand-textMuted text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-signature mr-1"></i> Username
+                    </label>
+                    {{ form.username }}
+                </div>
+
+                <div class="django-form-input">
+                    <label class="block text-light-muted dark:text-brand-textMuted text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-regular fa-envelope mr-1"></i> Email
+                    </label>
+                    {{ form.email }}
+                </div>
+
+                <div class="django-form-input">
+                    <label class="block text-light-muted dark:text-brand-textMuted text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-lock mr-1"></i> Password
+                    </label>
+                    {{ form.password }}
+                </div>
+
+                <div class="django-form-input">
+                    <label class="block text-light-muted dark:text-brand-textMuted text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-lock mr-1"></i> Confirm Password
+                    </label>
+                    {{ form.confirm_password }}
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full py-3.5 bg-brand-accent text-white rounded-lg font-bold hover:bg-brand-accentHover shadow-lg shadow-brand-accent/30 transition transform hover:-translate-y-0.5">
+                        Create Account
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-8 text-center border-t border-light-border dark:border-brand-border pt-6">
+                <p class="text-light-muted dark:text-brand-textMuted text-sm">
+                    Already registered?
+                    <a href="{% url 'jobseeker_login' %}" class="text-brand-accent font-bold hover:text-brand-accentHover hover:underline transition">
+                        Log in here
+                    </a>
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const html = document.documentElement;
+        const toggleBtn = document.getElementById('theme-toggle');
+        const icon = document.getElementById('theme-icon');
+
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.theme = isDark ? 'dark' : 'light';
+            icon.classList.replace(isDark ? 'fa-moon' : 'fa-sun', isDark ? 'fa-sun' : 'fa-moon');
+        });
+    </script>
+</body>
+</html>
